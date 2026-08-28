@@ -1,0 +1,82 @@
+# Vorlage für ein neues Projekt — diesen ganzen Ordner "_vorlage" kopieren,
+# umbenennen (z.B. "Mein-Projekt") und in der Kopie diese Datei ausfüllen.
+# Ordner mit "_" am Anfang werden von update_website.py ignoriert, die Kopie
+# mit normalem Namen taucht danach automatisch auf index.html und
+# alle-projekte.html auf, sobald "python3 update_website.py" läuft.
+# Bilder unten im Format "dateiname.png Alt-Text Bildunterschrift", getrennt
+# durch senkrechte Striche; die Datei muss im bilder/-Ordner dieses Projekts liegen.
+#
+# 3D-Live-Ansicht: STL/OBJ/DAE/URDF-Dateien in einen "modelle/"-Ordner in diesem
+# Projektordner legen (Ordner ggf. selbst anlegen) — beim nächsten
+# "python3 update_website.py" kopiert das Skript AUTOMATISCH den Viewer aus
+# "portfolio vorlagen/3d-viewer/" nach 3d-viewer/ in diesem Projektordner und
+# bettet die Modelle darin ein (kein Upload zur Laufzeit, kein Server, nichts
+# manuell kopieren). Danach unten bei "3d-viewer:" den Pfad
+# "3d-viewer/3d-viewer.html" eintragen, damit der Button erscheint.
+# Überschrift/Text im Viewer kommen automatisch von title/tagline hier — für
+# eigenen Wortlaut optional viewer_titel:/viewer_text: ergänzen.
+#
+# Zusätzliche Buttons neben Source/Live/3D-Ansicht: weiter unten im Abschnitt
+# "## Links" eine Zeile pro Button im Format "Beschriftung Senkrechter-Strich
+# URL", optional gefolgt von zwei weiteren mit Senkrechten-Strichen
+# abgetrennten Zahlen für feste Breite und Höhe in Pixeln. Zeilen mit "#" am
+# Anfang werden dabei ignoriert (zum Testen/Auskommentieren).
+# Siehe projekte/Satellite-Tools/projekt.txt für ein aktives Beispiel.
+#
+# Button MITTEN im Beschreibungstext (### Ziel usw., nicht in einem
+# ##-Abschnitt): "Button:Beschriftung:URL" irgendwo in einem Satz/Listenpunkt
+# schreiben — wird automatisch zum echten Button an genau dieser Stelle. Die
+# URL darf dabei kein Leerzeichen enthalten. Für einen normalen Text-Link
+# (kein Button, nur unterstrichenes Wort) stattdessen [Beschriftung](URL)
+# schreiben.
+#
+# Feste Beschreibungsstruktur: jedes Projekt soll die Überschriften
+# ### Ziel, ### Ablauf, ### Ergebnis enthalten (in dieser Reihenfolge),
+# plus optional einen vierten, frei benannten Punkt (z.B. "Roadmap",
+# "Learnings", "Architektur" — was auch immer passt). Fehlt eine der drei
+# Pflicht-Überschriften, gibt update_website.py beim Bauen nur eine Warnung
+# aus (bricht nicht ab) — so bleibt die Struktur überall konsistent.
+tagline: Kurzer Ein-Satz-Teaser für Karten und Zeitstrahl.
+role: Solo / Rolle
+year: 2024
+stack: Sprache/Framework, Tool, Tool
+repo: https://github.com/
+live:
+3d-viewer:
+featured: false
+# timeline: Kurzbeschreibung, die AUTOMATISCH sowohl im Zeitstrahl auf der
+# Startseite als auch auf der Projektübersicht (alle-projekte.html) benutzt
+# wird — dafür muss dieses Projekt in inhalt.txt unter "## Zeitstrahl"
+# eingetragen sein (Titel | Jahr | Projektordner). Bleibt "timeline" leer,
+# wird stattdessen "tagline" oben verwendet.
+timeline: Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).
+
+### Ziel
+Worum ging es in dem Projekt? Was war die Ausgangslage oder das Problem,
+das gelöst werden sollte? 2-4 Sätze.
+
+### Ablauf
+Wie bist du vorgegangen? Technischer Ansatz, wichtige Entscheidungen,
+Architektur.
+
+- Wichtiger Schritt/Entscheidung 1
+- Wichtiger Schritt/Entscheidung 2
+- Wichtiger Schritt/Entscheidung 3
+
+### Ergebnis
+Was ist dabei rausgekommen? Features, Zahlen, ein Beispiel.
+
+- Feature/Ergebnis 1
+- Feature/Ergebnis 2
+
+### Learnings
+Optionaler vierter Punkt — frei benennbar (z.B. "Roadmap", "Architektur",
+"Learnings"). Kann auch komplett weggelassen werden.
+
+## Links
+# Zeilen, die mit "#" beginnen, werden ignoriert (Kommentar/Test) — so:
+# Testlink | https://example.com | 200 | 48
+# Zum Aktivieren einfach das "# " am Zeilenanfang entfernen.
+
+## Bilder
+beispiel.png | Alt-Text | Bildunterschrift
