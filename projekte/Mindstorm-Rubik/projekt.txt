@@ -39,7 +39,7 @@
 tagline: Ein Lego Mindstorm System, welches den Rubiks-Cube löst 
 role: Schüler
 year: 2019
-stack: Mindstorm, Lego, Sensoren, Scratch, EV3 Classroom
+stack: Mindstorm, Lego, Sensoren, Scratch, EV3Classroom
 repo: 
 live:
 3d-viewer:
