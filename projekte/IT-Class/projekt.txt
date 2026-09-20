@@ -36,11 +36,11 @@
 # "Learnings", "Architektur" — was auch immer passt). Fehlt eine der drei
 # Pflicht-Überschriften, gibt update_website.py beim Bauen nur eine Warnung
 # aus (bricht nicht ab) — so bleibt die Struktur überall konsistent.
-tagline: Kurzer Ein-Satz-Teaser für Karten und Zeitstrahl.
-role: Solo / Rolle
-year: 2024
-stack: Sprache/Framework, Tool, Tool
-repo: https://github.com/
+tagline: Schulkurse wie der Informatik-Leistungskurs, das Wahlpflichtfach Informatik und „Digitale Welt" begleiteten mich über vier Jahre hinweg und vermittelten mir während meiner Schulzeit fortgeschrittene Grundlagen der Informatik.
+role: Schüler
+year: 2025
+stack: Python, html, mySQL, Algorithmen, Automaten, Sprachen, RaspberryPi, Protokolle, UDP, TCP, Wikipedia, OpenSCAD, reinforcement learning, Datenstrukturen, Encryption
+repo: 
 live:
 3d-viewer:
 featured: false
@@ -49,29 +49,19 @@ featured: false
 # wird — dafür muss dieses Projekt in inhalt.txt unter "## Zeitstrahl"
 # eingetragen sein (Titel | Jahr | Projektordner). Bleibt "timeline" leer,
 # wird stattdessen "tagline" oben verwendet.
-timeline: Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).
+timeline: Schulkurse wie der Informatik-Leistungskurs, das Wahlpflichtfach Informatik und „Digitale Welt" begleiteten mich über vier Jahre hinweg und vermittelten mir während meiner Schulzeit fortgeschrittene Grundlagen der Informatik.
 
-### Ziel
-Worum ging es in dem Projekt? Was war die Ausgangslage oder das Problem,
-das gelöst werden sollte? 2-4 Sätze.
 
-### Ablauf
-Wie bist du vorgegangen? Technischer Ansatz, wichtige Entscheidungen,
-Architektur.
+### Wahlpflicht Informatik
+Das Wahlpflichtfach Informatik bot mir über zwei Jahre hinweg erste Einblicke in die Informatik. Dabei lernte ich, wie Computer aufgebaut sind und funktionieren. Des Weiteren habe ich gelernt, wie ein Computer zu denken – und somit die Grundlage für das Programmieren beziehungsweise die entsprechende Denkweise gelegt.
 
-- Wichtiger Schritt/Entscheidung 1
-- Wichtiger Schritt/Entscheidung 2
-- Wichtiger Schritt/Entscheidung 3
 
-### Ergebnis
-Was ist dabei rausgekommen? Features, Zahlen, ein Beispiel.
+### Leistungskurs Informatik
+Der Leistungskurs Informatik war anschließend die Fortsetzung des Wahlpflichtfachs und bot mir über zwei Jahre hinweg einen detaillierten Einblick in die Welt der Informatik. Behandelt wurden dabei Bereiche wie Verschlüsselung, KI & LLMs, Datenstrukturen, Automaten, Sprachen, Protokolle und weitere Themen. Dabei wurde auch viel praktisch umgesetzt und programmiert.
 
-- Feature/Ergebnis 1
-- Feature/Ergebnis 2
-
-### Learnings
-Optionaler vierter Punkt — frei benennbar (z.B. "Roadmap", "Architektur",
-"Learnings"). Kann auch komplett weggelassen werden.
+### Digitale Welten
+Der freiwillige Grundkurs „Digitale Welten" bot die Möglichkeit, neue und weitere Bereiche der digitalen Welt zu entdecken. Dabei wurden beispielsweise CAD-Modelle von Legobausteinen erstellt, erste logische Ansätze zur Funktionsweise von KI behandelt und eigene Wikipedia-Artikel verfasst. Meiner ist hier ebenfalls verlinkt.
+Button:Wikipedia-Artikel:https://de.wikipedia.org/wiki/Basic_Instrument_Rating
 
 ## Links
 # Zeilen, die mit "#" beginnen, werden ignoriert (Kommentar/Test) — so:
@@ -79,4 +69,4 @@ Optionaler vierter Punkt — frei benennbar (z.B. "Roadmap", "Architektur",
 # Zum Aktivieren einfach das "# " am Zeilenanfang entfernen.
 
 ## Bilder
-beispiel.png | Alt-Text | Bildunterschrift
+Bild1.png | Alt-Text | Im Unterricht behandelter Code zu Encryption

@@ -221,6 +221,7 @@ p  { margin: 0; }
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   padding: 0;
   border-radius: var(--radius-lg);
@@ -265,15 +266,31 @@ p  { margin: 0; }
   font-size: 0.85rem;
   color: var(--fg-muted);
 }
-.card__title { margin-bottom: 0; }
-.card__tagline { color: var(--fg-muted); }
+.card__title {
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card__tagline {
+  color: var(--fg-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 3.2em; /* immer 2 Zeilen reservieren, damit alle Karten gleich hoch sind */
+}
 .card__stack {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 6px;
   list-style: none;
   padding: 0;
   margin-top: 8px;
+  height: 27px;      /* genau eine Chip-Reihe */
+  overflow: hidden;  /* alles darüber wird abgeschnitten */
 }
 .card__stack li {
   font-size: 0.78rem;
@@ -581,12 +598,12 @@ html[data-theme='light'] .reveal {
       </a>
     </li>
     <li>
-      <a class="card reveal" href="projekte/DLR-AI-Praktikum/index.html" data-search="dlr-ai-praktikum kurzbeschreibung für den zeitstrahl auf der startseite (1-2 sätze). sprache/framework tool tool">
+      <a class="card reveal" href="projekte/DLR-AI-Praktikum/index.html" data-search="dlr-ai-praktikum zweimonatiges praktikum beim dlr-institut für ki-sicherheit in ulm. python linux unreal engine ai-systems algorithmen yolo26">
         <div class="card__body">
-          <div class="card__year">2026 · Solo / Rolle</div>
+          <div class="card__year">2026 · Student</div>
           <h3 class="card__title">DLR-AI-Praktikum</h3>
-          <p class="card__tagline"><span data-i18n-lang-el="de">Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).</span><span data-i18n-lang-el="en">Brief description for the timeline on the homepage (1-2 sentences).</span><span data-i18n-lang-el="es">Breve descripción de la línea de tiempo en la página de inicio (1-2 oraciones).</span><span data-i18n-lang-el="fr">Brève description de la chronologie sur la page d&apos;accueil (1-2 phrases).</span></p>
-          <ul class="card__stack"><li>Sprache/Framework</li><li>Tool</li><li>Tool</li></ul>
+          <p class="card__tagline"><span data-i18n-lang-el="de">Zweimonatiges Praktikum beim DLR-Institut für KI-Sicherheit in Ulm.</span><span data-i18n-lang-el="en">Two-month internship at the DLR Institute for AI Security in Ulm.</span><span data-i18n-lang-el="es">Prácticas de dos meses en el Instituto DLR para la Seguridad de la IA en Ulm.</span><span data-i18n-lang-el="fr">Stage de deux mois à l&apos;Institut DLR pour la sécurité de l&apos;IA à Ulm.</span></p>
+          <ul class="card__stack"><li>Python</li><li>Linux</li><li>Unreal Engine</li><li>AI-Systems</li><li>Algorithmen</li><li>Yolo26</li></ul>
         </div>
         <span class="card__arrow" aria-hidden="true">↗</span>
       </a>
@@ -603,12 +620,12 @@ html[data-theme='light'] .reveal {
       </a>
     </li>
     <li>
-      <a class="card reveal" href="projekte/IT-Class/index.html" data-search="it-class kurzbeschreibung für den zeitstrahl auf der startseite (1-2 sätze). sprache/framework tool tool">
+      <a class="card reveal" href="projekte/IT-Class/index.html" data-search="it-class schulkurse wie der informatik-leistungskurs, das wahlpflichtfach informatik und „digitale welt&quot; begleiteten mich über vier jahre hinweg und vermittelten mir während meiner schulzeit fortgeschrittene grundlagen der informatik. python html mysql algorithmen automaten sprachen raspberrypi protokolle udp tcp wikipedia openscad reinforcement learning datenstrukturen encryption">
         <div class="card__body">
-          <div class="card__year">2024 · Solo / Rolle</div>
+          <div class="card__year">2025 · Schüler</div>
           <h3 class="card__title">IT-Class</h3>
-          <p class="card__tagline"><span data-i18n-lang-el="de">Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).</span><span data-i18n-lang-el="en">Brief description for the timeline on the homepage (1-2 sentences).</span><span data-i18n-lang-el="es">Breve descripción de la línea de tiempo en la página de inicio (1-2 oraciones).</span><span data-i18n-lang-el="fr">Brève description de la chronologie sur la page d&apos;accueil (1-2 phrases).</span></p>
-          <ul class="card__stack"><li>Sprache/Framework</li><li>Tool</li><li>Tool</li></ul>
+          <p class="card__tagline"><span data-i18n-lang-el="de">Schulkurse wie der Informatik-Leistungskurs, das Wahlpflichtfach Informatik und „Digitale Welt&quot; begleiteten mich über vier Jahre hinweg und vermittelten mir während meiner Schulzeit fortgeschrittene Grundlagen der Informatik.</span><span data-i18n-lang-el="en">School courses such as the computer science advanced course, the elective subject of computer science and the &quot;digital world&quot; accompanied me for four years and taught me advanced basics of computer science during my school years.</span><span data-i18n-lang-el="es">Cursos escolares como el Curso de Logro de Informática, la asignatura optativa Informática y el &quot;Mundo Digital&quot; me acompañaron durante cuatro años y me enseñaron durante mis años escolares los fundamentos avanzados de la informática.</span><span data-i18n-lang-el="fr">Des cours scolaires tels que le cours de performance en informatique, le cours facultatif en informatique et le « monde numérique » m&apos;ont accompagné pendant quatre ans et m&apos;ont enseigné les bases avancées de l&apos;informatique pendant ma scolarité.</span></p>
+          <ul class="card__stack"><li>Python</li><li>html</li><li>mySQL</li><li>Algorithmen</li><li>Automaten</li><li>Sprachen</li><li>RaspberryPi</li><li>Protokolle</li><li>UDP</li><li>TCP</li><li>Wikipedia</li><li>OpenSCAD</li><li>reinforcement learning</li><li>Datenstrukturen</li><li>Encryption</li></ul>
         </div>
         <span class="card__arrow" aria-hidden="true">↗</span>
       </a>
@@ -625,12 +642,12 @@ html[data-theme='light'] .reveal {
       </a>
     </li>
     <li>
-      <a class="card reveal" href="projekte/Portfolio/index.html" data-search="portfolio kurzbeschreibung für den zeitstrahl auf der startseite (1-2 sätze). sprache/framework tool tool">
+      <a class="card reveal" href="projekte/Portfolio/index.html" data-search="portfolio eine vibe-coded website, die meine ingenieur-karriere darstellt. html css claudecode opus 5.2">
         <div class="card__body">
-          <div class="card__year">2026 · Solo / Rolle</div>
+          <div class="card__year">2026 · Student</div>
           <h3 class="card__title">Portfolio</h3>
-          <p class="card__tagline"><span data-i18n-lang-el="de">Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).</span><span data-i18n-lang-el="en">Brief description for the timeline on the homepage (1-2 sentences).</span><span data-i18n-lang-el="es">Breve descripción de la línea de tiempo en la página de inicio (1-2 oraciones).</span><span data-i18n-lang-el="fr">Brève description de la chronologie sur la page d&apos;accueil (1-2 phrases).</span></p>
-          <ul class="card__stack"><li>Sprache/Framework</li><li>Tool</li><li>Tool</li></ul>
+          <p class="card__tagline"><span data-i18n-lang-el="de">Eine vibe-coded Website, die meine Ingenieur-Karriere darstellt.</span><span data-i18n-lang-el="en">A vibe-coded website that represents my engineering career.</span><span data-i18n-lang-el="es">Un sitio web vibe-coded que representa mi carrera de ingeniero.</span><span data-i18n-lang-el="fr">Un site web vibe-coded qui représente ma carrière d&apos;ingénieur.</span></p>
+          <ul class="card__stack"><li>html</li><li>css</li><li>ClaudeCode</li><li>Opus 5.2</li></ul>
         </div>
         <span class="card__arrow" aria-hidden="true">↗</span>
       </a>
@@ -658,12 +675,12 @@ html[data-theme='light'] .reveal {
       </a>
     </li>
     <li>
-      <a class="card reveal" href="projekte/Wasserrakete/index.html" data-search="wasserrakete kurzbeschreibung für den zeitstrahl auf der startseite (1-2 sätze). sprache/framework tool tool">
+      <a class="card reveal" href="projekte/Wasserrakete/index.html" data-search="wasserrakete die arbeit untersucht experimentell, inwieweit sich die raketengrundgleichung von ziolkowski auf den flug einer wasserrakete übertragen lässt. arduino raspberrypi python sensorik elektrotechnik rakete drucksysteme aerodynamik">
         <div class="card__body">
-          <div class="card__year">2025 · Solo / Rolle</div>
+          <div class="card__year">2025 · Schüler</div>
           <h3 class="card__title">Wasserrakete</h3>
-          <p class="card__tagline"><span data-i18n-lang-el="de">Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).</span><span data-i18n-lang-el="en">Brief description for the timeline on the homepage (1-2 sentences).</span><span data-i18n-lang-el="es">Breve descripción de la línea de tiempo en la página de inicio (1-2 oraciones).</span><span data-i18n-lang-el="fr">Brève description de la chronologie sur la page d&apos;accueil (1-2 phrases).</span></p>
-          <ul class="card__stack"><li>Sprache/Framework</li><li>Tool</li><li>Tool</li></ul>
+          <p class="card__tagline"><span data-i18n-lang-el="de">Die Arbeit untersucht experimentell, inwieweit sich die Raketengrundgleichung von Ziolkowski auf den Flug einer Wasserrakete übertragen lässt.</span><span data-i18n-lang-el="en">The work investigates experimentally to what extent the basic rocket equation of Ziolkowski can be transferred to the flight of a water rocket.</span><span data-i18n-lang-el="es">El trabajo investiga experimentalmente en qué medida la ecuación básica del cohete de Tsiolkovski puede transferirse al vuelo de un cohete de agua.</span><span data-i18n-lang-el="fr">Le travail étudie expérimentalement dans quelle mesure l&apos;équation de base de la fusée de Ziolkowski peut être transposée au vol d&apos;une fusée à eau.</span></p>
+          <ul class="card__stack"><li>Arduino</li><li>RaspberryPi</li><li>Python</li><li>Sensorik</li><li>Elektrotechnik</li><li>Rakete</li><li>Drucksysteme</li><li>Aerodynamik</li></ul>
         </div>
         <span class="card__arrow" aria-hidden="true">↗</span>
       </a>

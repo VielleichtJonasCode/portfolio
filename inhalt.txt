@@ -72,3 +72,40 @@ github: https://github.com/VielleichtJonasCode
 # abzurufen und auf der Startseite anzuzeigen. Leer lassen, um den Abschnitt
 # auszublenden.
 leetcode: VielleichtJonas
+
+# ── Studium ────────────────────────────────────────────────────────────────
+# Eigener Abschnitt direkt UNTER LeetCode. JEDES Feld hier ist frei anpassbar
+# und optional — was leer bleibt, fällt weg. Auch die Beschriftungen (Eyebrow
+# "Ausbildung", "Semester", "Aktuell") kannst du hier überschreiben. DU
+# entscheidest, wie viel Persönliches auf der Seite steht; es wird NICHTS
+# automatisch abgerufen. Der ganze Abschnitt verschwindet, sobald
+# studium_abschluss leer ist. Für maximale Zurückhaltung z.B. nur
+# studium_abschluss + studium_zeitraum ausfüllen, alles andere leer lassen.
+# EN/ES/FR werden aus deinem deutschen Text automatisch übersetzt.
+
+studium_eyebrow: Ausbildung
+studium_titel: Studium
+studium_abschluss: B.Sc. Luft- und Raumfahrttechnik
+studium_institution:
+studium_zeitraum: seit 2025
+
+# studium_semester: "aktuell / gesamt" (z.B. "1 / 6") -> Fortschrittsbalken.
+# Steht dort etwas anderes (z.B. "Grundstudium"), wird es einfach als Text gezeigt.
+studium_semester: 1 / 6
+studium_semester_label: Semester
+
+# Kommagetrennte Schwerpunkte -> Chips. Leer lassen = keine Chips.
+studium_fokus: Regelungstechnik, Orbitmechanik, Simulation, Numerik
+
+# Aktueller Job neben dem Studium (optional). studium_job leer = kein Job-Block.
+studium_job_label: Aktuell
+studium_job: Werkstudent
+studium_job_arbeitgeber: DLR-Institut für KI-Sicherheit
+studium_job_abteilung: Algorithmen und hybride Lösungen
+studium_job_zeitraum: seit 2026
+
+## Studium Highlights
+# Je Zeile ein kurzer Punkt (Projekt, Nebenjob, Wettbewerb, Auslandssemester …).
+# Zeilen mit "#" am Anfang werden ignoriert. Den ganzen Abschnitt weglassen ist ok.
+Reaktionsrad-Regelung für einen balancierenden Würfel entwickelt
+Tutor für Programmiergrundlagen

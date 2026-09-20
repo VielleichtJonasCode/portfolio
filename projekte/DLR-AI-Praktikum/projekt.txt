@@ -42,11 +42,11 @@
 # "Learnings", "Architektur" — was auch immer passt). Fehlt eine der drei
 # Pflicht-Überschriften, gibt update_website.py beim Bauen nur eine Warnung
 # aus (bricht nicht ab) — so bleibt die Struktur überall konsistent.
-tagline: Kurzer Ein-Satz-Teaser für Karten und Zeitstrahl.
-role: Solo / Rolle
+tagline: Zweimonatiges Praktikum beim DLR-Institut für KI-Sicherheit in Ulm.
+role: Student
 year: 2026
-stack: Sprache/Framework, Tool, Tool
-repo: https://github.com/
+stack: Python, Linux, Unreal Engine, AI-Systems, Algorithmen, Yolo26
+repo: 
 live:
 3d-viewer:
 featured: false
@@ -55,33 +55,24 @@ featured: false
 # wird — dafür muss dieses Projekt in inhalt.txt unter "## Zeitstrahl"
 # eingetragen sein (Titel | Jahr | Projektordner). Bleibt "timeline" leer,
 # wird stattdessen "tagline" oben verwendet.
-timeline: Kurzbeschreibung für den Zeitstrahl auf der Startseite (1-2 Sätze).
+timeline: Zweimonatiges Praktikum beim DLR-Institut für KI-Sicherheit in Ulm.
+
 
 ### Ziel
-Worum ging es in dem Projekt? Was war die Ausgangslage oder das Problem,
-das gelöst werden sollte? 2-4 Sätze.
+Das zweimonatige Praktikum beim Deutschen Zentrum für Luft- und Raumfahrt (DLR) sollte mir erste Einblicke und Kontakte für das Leben nach dem Studium bieten. Das Praktikum fand im Department „Algorithmen und Hybride Lösungen" des Instituts für KI-Sicherheit statt.
+Button:Institut für KI-Sicherheit:https://www.dlr.de/de/ki/ueber-uns/das-institut-fuer-ki-sicherheit
 
 ### Ablauf
-Wie bist du vorgegangen? Technischer Ansatz, wichtige Entscheidungen,
-Architektur.
+Die gesamten zwei Monate beinhalteten Einarbeitungs- und Kennenlernphasen sowie eigenständige Arbeitszeiten und Meetings/Besprechungen. Dadurch hatte ich die Möglichkeit, Einblick in alle Prozesse des Arbeitsalltags zu bekommen. Während des Praktikums arbeitete ich an echten Projekten und konnte dabei einen guten Mehrwert für das bearbeitete Projekt liefern.
 
-- Wichtiger Schritt/Entscheidung 1
-- Wichtiger Schritt/Entscheidung 2
-- Wichtiger Schritt/Entscheidung 3
 
-### Ergebnis
-Was ist dabei rausgekommen? Features, Zahlen, ein Beispiel.
-
-- Feature/Ergebnis 1
-- Feature/Ergebnis 2
-
-### Learnings
-Optionaler vierter Punkt — frei benennbar (z.B. "Roadmap", "Architektur",
-"Learnings"). Kann auch komplett weggelassen werden.
+### Ergebnis / Learnings
+Das Praktikum wurde mit einer Abschlusspräsentation abgeschlossen. Sowohl durch verschiedene Präsentationen als auch durch das Praktikum im Allgemeinen habe ich viele wertvolle Erfahrungen mitgenommen – hauptsächlich im Bereich Englisch, Python und KI-Skills sowie entsprechendes Fachwissen. Generell bot das Praktikum aber einen hervorragenden Einblick und wertvolle Kontakte.
+Am Ende erhielt ich die Möglichkeit, im Institut als Werkstudent weiterzuarbeiten. Seitdem bin ich dort als Werkstudent tätig.
 
 ## Links
 # Zeilen, die mit "#" beginnen, werden ignoriert (Kommentar/Test) — so:
-# Testlink | https://example.com | 200 | 48
+# Testlink | https://www.dlr.de/de/ki/ueber-uns/das-institut-fuer-ki-sicherheit| 200 | 48
 # Zum Aktivieren einfach das "# " am Zeilenanfang entfernen.
 
 ## Bilder
@@ -89,5 +80,3 @@ Optionaler vierter Punkt — frei benennbar (z.B. "Roadmap", "Architektur",
 # Video-Endungen .mp4/.webm/.mov/.m4v/.ogv werden automatisch als Player
 # eingebettet statt als Bild — Format ist identisch. Die Bildunterschrift
 # (3. Feld) wird automatisch mitübersetzt, wie Tagline und Beschreibung.
-beispiel.png | Alt-Text | Bildunterschrift
-demo.mp4 | Worum geht es im Clip | Bildunterschrift unter dem Video

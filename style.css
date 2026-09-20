@@ -446,6 +446,36 @@ p  { margin: 0; }
 }
 .leetcode-card:hover .leetcode-card__profile { color: var(--fg); }
 
+/* 'Nächstes Ziel'-Balken — rahmt die gelöste Zahl als Fortschritt */
+.leetcode-goal { display: flex; flex-direction: column; gap: 8px; }
+.leetcode-goal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.leetcode-goal__count {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+.leetcode-goal__track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.leetcode-goal__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #2fb787;
+}
+
 /* Verteilungs-Leiste — Anteil Easy/Medium/Hard an den gelösten Aufgaben */
 .leetcode-split {
   display: flex;
@@ -487,11 +517,12 @@ p  { margin: 0; }
 .leetcode-diff__body { display: flex; align-items: baseline; gap: 6px; }
 .leetcode-diff__count { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; }
 .leetcode-diff__total { font-family: var(--font-mono); font-size: 0.78rem; color: var(--fg-muted); }
+.leetcode-diff--empty { opacity: 0.5; }
 
 /* Sekundär-Kennzahlen */
 .leetcode-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
 }
 .leetcode-stat {
@@ -538,14 +569,47 @@ p  { margin: 0; }
   text-transform: uppercase;
   color: var(--fg-muted);
 }
-.leetcode-cal__scale {
+.leetcode-cal__legend {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 4px 14px;
   text-transform: none;
   letter-spacing: 0;
 }
-.leetcode-cal__scale i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.leetcode-cal__key { display: inline-flex; align-items: center; gap: 6px; }
+.leetcode-cal__key i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+/* Raster mit Beschriftung: Monate oben, Wochentage links. Die Wochentage sind
+   absolut positioniert, damit sie die Höhe des Rasters nicht beeinflussen und
+   exakt neben den 7 Zeilen sitzen. --weeks (Anzahl Spalten) kommt aus dem Markup. */
+.leetcode-cal__body {
+  --label-w: 28px;
+  padding-left: var(--label-w);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--fg-muted);
+}
+.leetcode-cal__months {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks, 26), minmax(0, 1fr));
+  column-gap: 3px;
+  margin-bottom: 6px;
+}
+.leetcode-cal__months span { white-space: nowrap; }
+.leetcode-cal__frame { position: relative; }
+.leetcode-cal__days {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--label-w));
+  width: calc(var(--label-w) - 6px);
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  align-items: center;
+  text-align: right;
+  white-space: nowrap;
+}
 .leetcode-cal__grid {
   display: grid;
   grid-auto-flow: column;
@@ -553,15 +617,127 @@ p  { margin: 0; }
   grid-auto-columns: 1fr;
   gap: 3px;
   width: 100%;
-  aspect-ratio: 26 / 7;
+  aspect-ratio: var(--weeks, 26) / 7;
 }
 .leetcode-cal__cell { border-radius: 3px; min-width: 0; }
 .leetcode-cal__cell--future { opacity: 0.45; }
+.leetcode-cal__cell--today { outline: 1.5px solid var(--fg-muted); outline-offset: 1px; }
+.leetcode-cal__note { margin: 0; font-size: 0.72rem; line-height: 1.4; color: var(--fg-muted); }
 .leetcode-cal [data-l="0"] { background: var(--border); }
-.leetcode-cal [data-l="1"] { background: color-mix(in oklab, #2fb787 25%, var(--border)); }
-.leetcode-cal [data-l="2"] { background: color-mix(in oklab, #2fb787 45%, var(--border)); }
-.leetcode-cal [data-l="3"] { background: color-mix(in oklab, #2fb787 70%, var(--border)); }
-.leetcode-cal [data-l="4"] { background: #2fb787; }
+.leetcode-cal [data-l="1"] { background: #2fb787; }
+
+/* ===== Studium ===== */
+.studium-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.2vw, 38px);
+  background: var(--bg-muted);
+}
+.studium-card__head { display: flex; flex-direction: column; gap: 6px; }
+.studium-card__degree {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.studium-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+.studium-card__status { font-size: 0.9rem; color: var(--fg-muted); }
+.studium-job {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 16px;
+  padding-top: clamp(16px, 2.4vw, 22px);
+  border-left: 2px solid var(--fg);
+  border-top: 1px solid var(--border);
+}
+.studium-job__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.studium-job__role { font-weight: 600; font-size: 1rem; }
+.studium-job__meta {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+}
+.studium-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+.studium-card__progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.studium-card__progress-count {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+.studium-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.studium-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fg);
+}
+.studium-card__focus { display: flex; flex-wrap: wrap; gap: 8px; }
+.studium-chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--bg);
+}
+.studium-card__highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.studium-card__highlights li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.studium-card__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fg);
+}
 
 @media (max-width: 560px) {
   .leetcode-diffs { grid-template-columns: 1fr; }
@@ -619,6 +795,7 @@ p  { margin: 0; }
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   padding: 0;
   border-radius: var(--radius-lg);
@@ -663,15 +840,31 @@ p  { margin: 0; }
   font-size: 0.85rem;
   color: var(--fg-muted);
 }
-.card__title { margin-bottom: 0; }
-.card__tagline { color: var(--fg-muted); }
+.card__title {
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card__tagline {
+  color: var(--fg-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 3.2em; /* immer 2 Zeilen reservieren, damit alle Karten gleich hoch sind */
+}
 .card__stack {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   gap: 6px;
   list-style: none;
   padding: 0;
   margin-top: 8px;
+  height: 27px;      /* genau eine Chip-Reihe */
+  overflow: hidden;  /* alles darüber wird abgeschnitten */
 }
 .card__stack li {
   font-size: 0.78rem;

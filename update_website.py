@@ -39,7 +39,7 @@ PROJECT_FILE_NAME = "projekt.txt"
 # Deutsch ist die Quellsprache (Standard). Beim Bauen wird zusätzlich in diese
 # Sprachen übersetzt (kostenlose MyMemory-API, kein Key nötig) und ALLES direkt
 # mit ins HTML eingebettet — ein Button schaltet clientseitig um, wie beim
-# Theme-Toggle. Kein Server, keine Internetverbindung für Besucher nötig.
+# Theme-Toggle.fwo genamach Kein Server, keine Internetverbindung für Besucher nötig.
 LANGUAGES = {"en": "English", "es": "Español", "fr": "Français"}
 TRANSLATION_CACHE_FILE = Path(__file__).parent / ".translations-cache.json"
 # Einzige Quelle für den 3D-Viewer ist die Vorlage im Geschwister-Ordner
@@ -84,6 +84,22 @@ def parse_checklist_section(text: str, header: str) -> list:
         if cm:
             steps.append({"done": cm.group(1).lower() == "x", "text": cm.group(2).strip()})
     return steps
+
+
+def parse_lines_section(text: str, header: str) -> list:
+    """Sucht '## {header}' in inhalt.txt und gibt die reinen Textzeilen darunter
+    zurück (ohne Leerzeilen und ohne '#'-Kommentarzeilen). Endet an der nächsten
+    '##'-Zeile oder am Textende. Gibt [] zurück, wenn der Abschnitt fehlt."""
+    m = re.search(rf'^##\s*{re.escape(header)}\s*$', text, re.MULTILINE)
+    if not m:
+        return []
+    rest = text[m.end():]
+    next_section = re.search(r'^##(?!#)\s*.+$', rest, re.MULTILINE)
+    block = rest[:next_section.start()] if next_section else rest
+    return [
+        line.strip() for line in block.splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
 
 
 def parse_timeline_section(text: str) -> list:
@@ -851,8 +867,8 @@ def build_project_index(project_dir: Path) -> str:
     skills_html = "".join(f"<li>{html_escape(s)}</li>" for s in meta.get("stack", []))
     lang_switch = lang_switch_html()
     i18n_script_data = i18n_json([
-        "nav_home", "brand_portfolio", "back_to_portfolio", "demo_button",
-        "source_button", "live_button", "3d_button", "insights_eyebrow",
+        "nav_home", "brand_portfolio", "back_to_all_projects",
+        "demo_button", "source_button", "live_button", "3d_button", "insights_eyebrow",
         "images_heading", "downloads_eyebrow", "files_heading", "footer_text",
         "github_label", "linkedin_label", "email_label", "translation_note",
     ])
@@ -879,7 +895,7 @@ def build_project_index(project_dir: Path) -> str:
 
   <main id="main">
     <article class="section container detail">
-      <a class="detail__back" href="../../index.html" data-home data-i18n="back_to_portfolio" data-i18n-default="← Zurück zum Portfolio">← Zurück zum Portfolio</a>
+      <a class="detail__back" href="../../alle-projekte.html" data-i18n="back_to_all_projects" data-i18n-default="← Zurück zu allen Projekten">← Zurück zu allen Projekten</a>
       <header class="detail__header">
         <span class="eyebrow reveal">{eyebrow}</span>
         <h1 class="reveal">{title}</h1>
@@ -987,7 +1003,7 @@ def update_project(project_dir: Path) -> None:
 UI_STRINGS = {
     "nav_home": {"en": "Home", "es": "Inicio", "fr": "Accueil"},
     "brand_portfolio": {"en": "Portfolio", "es": "Portafolio", "fr": "Portfolio"},
-    "back_to_portfolio": {"en": "← Back to portfolio", "es": "← Volver al portafolio", "fr": "← Retour au portfolio"},
+    "back_to_all_projects": {"en": "← Back to all projects", "es": "← Volver a todos los proyectos", "fr": "← Retour à tous les projets"},
     "back_to_project": {"en": "Back to project", "es": "Volver al proyecto", "fr": "Retour au projet"},
     "demo_button": {"en": "View demo", "es": "Ver demo", "fr": "Voir la démo"},
     "source_button": {"en": "Source", "es": "Código", "fr": "Code source"},
@@ -1041,13 +1057,35 @@ UI_STRINGS = {
     "leetcode_easy": {"en": "Easy", "es": "Fácil", "fr": "Facile"},
     "leetcode_medium": {"en": "Medium", "es": "Medio", "fr": "Moyen"},
     "leetcode_hard": {"en": "Hard", "es": "Difícil", "fr": "Difficile"},
+    "leetcode_goal": {"en": "Next goal", "es": "Próximo objetivo", "fr": "Prochain objectif"},
     "leetcode_acceptance": {"en": "Acceptance", "es": "Aceptación", "fr": "Taux d’acceptation"},
     "leetcode_streak": {"en": "Day streak", "es": "Días seguidos", "fr": "Jours d’affilée"},
     "leetcode_active_days": {"en": "Active days", "es": "Días activos", "fr": "Jours actifs"},
     "leetcode_languages": {"en": "Languages", "es": "Lenguajes", "fr": "Langages"},
     "leetcode_activity": {"en": "Activity", "es": "Actividad", "fr": "Activité"},
-    "leetcode_cal_less": {"en": "less", "es": "menos", "fr": "moins"},
-    "leetcode_cal_more": {"en": "more", "es": "más", "fr": "plus"},
+    "leetcode_cal_none": {"en": "no submission", "es": "sin envíos", "fr": "aucune soumission"},
+    "leetcode_cal_some": {"en": "≥ 1 submission", "es": "≥ 1 envío", "fr": "≥ 1 soumission"},
+    "leetcode_cal_today": {"en": "today", "es": "hoy", "fr": "aujourd’hui"},
+    "leetcode_cal_note": {
+        "en": "One square per day · left (older) to right (latest) · Monday at the top, Sunday at the bottom",
+        "es": "Un cuadro por día · de izquierda (antiguo) a derecha (reciente) · lunes arriba, domingo abajo",
+        "fr": "Une case par jour · de gauche (ancien) à droite (récent) · lundi en haut, dimanche en bas",
+    },
+    "leetcode_cal_mon": {"en": "Mon", "es": "Lun", "fr": "Lun"},
+    "leetcode_cal_wed": {"en": "Wed", "es": "Mié", "fr": "Mer"},
+    "leetcode_cal_fri": {"en": "Fri", "es": "Vie", "fr": "Ven"},
+    "leetcode_cal_m1": {"en": "Jan", "es": "Ene", "fr": "Janv."},
+    "leetcode_cal_m2": {"en": "Feb", "es": "Feb", "fr": "Févr."},
+    "leetcode_cal_m3": {"en": "Mar", "es": "Mar", "fr": "Mars"},
+    "leetcode_cal_m4": {"en": "Apr", "es": "Abr", "fr": "Avr."},
+    "leetcode_cal_m5": {"en": "May", "es": "May", "fr": "Mai"},
+    "leetcode_cal_m6": {"en": "Jun", "es": "Jun", "fr": "Juin"},
+    "leetcode_cal_m7": {"en": "Jul", "es": "Jul", "fr": "Juil."},
+    "leetcode_cal_m8": {"en": "Aug", "es": "Ago", "fr": "Août"},
+    "leetcode_cal_m9": {"en": "Sep", "es": "Sep", "fr": "Sept."},
+    "leetcode_cal_m10": {"en": "Oct", "es": "Oct", "fr": "Oct."},
+    "leetcode_cal_m11": {"en": "Nov", "es": "Nov", "fr": "Nov."},
+    "leetcode_cal_m12": {"en": "Dec", "es": "Dic", "fr": "Déc."},
 }
 
 # Fußzeilen-Hinweis "automatisch übersetzt", der NUR auf den übersetzten
@@ -1255,123 +1293,209 @@ LEETCODE_INTRO_DE = (
 )
 
 
-def _leetcode_calendar_cells(calendar: dict, weeks: int = 26) -> str:
-    """GitHub-artiges Beitrags-Raster: `weeks` Spalten (je Woche, Montag oben,
-    Sonntag unten) aus {ISO-Datum: Anzahl}. Fünf Intensitätsstufen über
-    data-l (0-4), relativ zum aktivsten Tag im sichtbaren Fenster skaliert.
-    Tage in der Zukunft (bis Wochenende) bleiben leer, damit das Raster ein
-    sauberes Rechteck ergibt."""
+def _leetcode_next_milestone(n: int) -> int:
+    """Nächste runde Marke oberhalb von n — Zielwert für den Fortschrittsbalken.
+    Kleine Zahlen bekommen nahe Ziele, damit der Balken ordentlich gefüllt ist
+    (8 → 10, 12 → 25, 60 → 75, …)."""
+    for m in (10, 25, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000):
+        if m > n:
+            return m
+    return ((n // 250) + 1) * 250
+
+
+# Anzahl Wochen im Aktivitäts-Raster (Spalten). Das CSS liest den Wert über die
+# Variable --weeks aus dem Markup, hier ist also die einzige Stelle, die er ändert.
+LEETCODE_CAL_WEEKS = 26
+
+# Erklärt unter dem Raster, wie es zu lesen ist (deutsche Quelle; en/es/fr stehen
+# als "leetcode_cal_note" in UI_STRINGS).
+LEETCODE_CAL_NOTE_DE = (
+    "Ein Kästchen pro Tag · von links (älter) nach rechts (aktuell) · "
+    "oben Montag, unten Sonntag"
+)
+
+# Deutsche Beschriftungen des Rasters (Default im Markup; die Übersetzungen stehen
+# als "leetcode_cal_m1".."m12" bzw. "leetcode_cal_mon|wed|fri" in UI_STRINGS).
+# Wochentage nur für Zeile 0/2/4 (Mo/Mi/Fr) — alle sieben passen auf schmalen
+# Bildschirmen nicht in die Zeilenhöhe.
+_LEETCODE_CAL_MONTHS_DE = ("Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
+                           "Jul", "Aug", "Sep", "Okt", "Nov", "Dez")
+_LEETCODE_CAL_WEEKDAYS_DE = {0: ("mon", "Mo"), 2: ("wed", "Mi"), 4: ("fri", "Fr")}
+
+
+def _leetcode_calendar_days(weeks: int) -> tuple:
+    """(heute, alle Tage des Rasters): `weeks` volle Wochen, Montag bis Sonntag —
+    die letzte ist die laufende Woche."""
     today = datetime.date.today()
     end = today + datetime.timedelta(days=6 - today.weekday())        # Sonntag dieser Woche
     start = end - datetime.timedelta(days=7 * weeks - 1)              # Montag, `weeks` Wochen früher
-    days = [start + datetime.timedelta(days=i) for i in range((end - start).days + 1)]
-    peak = max((calendar.get(d.isoformat(), 0) for d in days), default=0)
+    return today, [start + datetime.timedelta(days=i) for i in range((end - start).days + 1)]
 
-    def level(count: int) -> int:
-        if count <= 0:
-            return 0
-        if peak <= 1:
-            return 2
-        return min(4, 1 + int(count / peak * 3.999))
+
+def _leetcode_calendar_cells(calendar: dict, weeks: int = LEETCODE_CAL_WEEKS) -> str:
+    """GitHub-artiges Beitrags-Raster: `weeks` Spalten (je Woche, Montag oben,
+    Sonntag unten) aus {ISO-Datum: Anzahl}. Zwei Zustände über data-l: 0 = keine
+    Einsendung, 1 = mindestens eine (voll grün, keine Abstufung nach Anzahl).
+    Heute ist umrandet (Orientierung in der Zeit); Tage in der Zukunft (bis
+    Wochenende) bleiben leer, damit das Raster ein sauberes Rechteck ergibt."""
+    today, days = _leetcode_calendar_days(weeks)
 
     cells = []
     for d in days:
         iso = d.isoformat()
         count = calendar.get(iso, 0)
-        future = " leetcode-cal__cell--future" if d > today else ""
+        state = " leetcode-cal__cell--future" if d > today else (
+            " leetcode-cal__cell--today" if d == today else "")
+        level = 1 if count > 0 else 0
         cells.append(
-            f'<i class="leetcode-cal__cell{future}" data-l="{level(count)}" title="{iso}: {count}"></i>'
+            f'<i class="leetcode-cal__cell{state}" data-l="{level}" title="{iso}: {count}"></i>'
         )
     return "".join(cells)
 
 
+def _leetcode_calendar_months(weeks: int = LEETCODE_CAL_WEEKS) -> str:
+    """Monatsnamen über dem Raster, je über der Woche, in der ein Monat beginnt
+    (der 1. liegt in dieser Spalte). Die erste Spalte trägt ihren Monat nur, wenn
+    der nächste Wechsel weit genug entfernt ist — sonst überlappen sich zwei Namen.
+    Namen in den letzten beiden Spalten entfallen, sie würden über den Rand ragen."""
+    _, days = _leetcode_calendar_days(weeks)
+    marks = []                                                        # (Spalte 0-basiert, Monat 1-12)
+    for w in range(weeks):
+        first = next((d for d in days[w * 7:(w + 1) * 7] if d.day == 1), None)
+        if first:
+            marks.append((w, first.month))
+    if not marks or marks[0][0] >= 3:
+        marks.insert(0, (0, days[0].month))
+    return "".join(
+        f'<span style="grid-column:{w + 1}" data-i18n="leetcode_cal_m{m}" '
+        f'data-i18n-default="{_LEETCODE_CAL_MONTHS_DE[m - 1]}">{_LEETCODE_CAL_MONTHS_DE[m - 1]}</span>'
+        for w, m in marks if w <= weeks - 3
+    )
+
+
+def _leetcode_calendar_weekdays() -> str:
+    """Wochentagsnamen links neben dem Raster — 7 Zeilen wie das Raster, nur Mo/Mi/Fr
+    sind beschriftet, die übrigen Zeilen bleiben leer."""
+    spans = []
+    for row in range(7):
+        if row in _LEETCODE_CAL_WEEKDAYS_DE:
+            key, label = _LEETCODE_CAL_WEEKDAYS_DE[row]
+            spans.append(f'<span data-i18n="leetcode_cal_{key}" data-i18n-default="{label}">{label}</span>')
+        else:
+            spans.append("<span></span>")
+    return "".join(spans)
+
+
 def render_leetcode_section(stats: dict) -> str:
-    """Baut den LeetCode-Abschnitt der Startseite: eine Karte mit gelöster
-    Gesamtzahl + Ranking, einer segmentierten Verteilungs-Leiste (Anteil
-    Easy/Medium/Hard an den gelösten Aufgaben — immer gefüllt, nie ein leerer
-    Ring), einer Aufschlüsselung je Schwierigkeit, Sekundär-Kennzahlen
-    (Annahmequote, Serie, aktive Tage, Sprachen), Sprach-Chips und einem
-    Aktivitäts-Raster aus dem Einsende-Kalender. Gibt "" zurück (Abschnitt
-    entfällt), wenn keine Stats geladen werden konnten (kein leetcode: in
-    inhalt.txt, Netzwerkfehler, User nicht gefunden)."""
+    """Baut den LeetCode-Abschnitt der Startseite. Bewusst so gestaltet, dass
+    auch ein noch kleiner Punktestand ordentlich aussieht:
+    - die gelöste Zahl steht als Fortschritt zur nächsten Marke (Balken), nicht
+      als winziger Bruchteil von "allen LeetCode-Aufgaben";
+    - je Schwierigkeit nur die Zahl, keine "/ 963"-Nenner;
+    - Ranking nur, wenn es aussagekräftig ist (< 1.000.000, sonst LeetCode-
+      Platzhalter für "unplatziert");
+    - Sekundär-Kennzahlen nur, wenn sie nicht dünn wirken (Serie >= 3 usw.);
+    - kompakter Wochen-Streifen statt fast leerem Tages-Raster.
+    Gibt "" zurück (Abschnitt entfällt), wenn keine Stats geladen werden konnten."""
     if not stats:
         return ""
     total = stats["total"]
-    diffs = (
-        ("easy", "leetcode_easy", "Easy", stats["easy"], stats["easy_total"]),
-        ("medium", "leetcode_medium", "Medium", stats["medium"], stats["medium_total"]),
-        ("hard", "leetcode_hard", "Hard", stats["hard"], stats["hard_total"]),
+    diffs = (("easy", "Easy", stats["easy"]), ("medium", "Medium", stats["medium"]),
+             ("hard", "Hard", stats["hard"]))
+
+    # 'Nächstes Ziel'-Balken — rahmt die Zahl als Fortschritt.
+    goal = _leetcode_next_milestone(total)
+    goal_pct = round(min(total / goal, 1.0) * 100) if goal else 0
+    goal_html = (
+        '\n          <div class="leetcode-goal">'
+        '<div class="leetcode-goal__head">'
+        '<span data-i18n="leetcode_goal" data-i18n-default="Nächstes Ziel">Nächstes Ziel</span>'
+        f'<span class="leetcode-goal__count">{total}&thinsp;/&thinsp;{goal}</span>'
+        '</div>'
+        f'<div class="leetcode-goal__track"><span class="leetcode-goal__fill" style="width:{goal_pct}%"></span></div>'
+        '</div>'
     )
 
-    # Verteilungs-Leiste: jedes Segment wächst mit der Zahl gelöster Aufgaben
-    # dieser Schwierigkeit. Wer nur Easy gelöst hat, bekommt eine voll grüne
-    # Leiste — bewusst gefüllt statt zweier leerer Kreise.
+    # Verteilungs-Leiste: Segment je gelöster Schwierigkeit — immer gefüllt.
     segs = "".join(
         f'<span class="leetcode-split__seg leetcode-split__seg--{key}" '
-        f'style="flex-grow:{solved}" title="{label}: {solved}"></span>'
-        for key, _i18n, label, solved, _tot in diffs
-        if solved > 0
+        f'style="flex-grow:{v}" title="{label}: {v}"></span>'
+        for key, label, v in diffs if v > 0
     ) or '<span class="leetcode-split__seg leetcode-split__seg--empty" style="flex-grow:1"></span>'
 
+    # Aufschlüsselung je Schwierigkeit — nur die Zahl, KEIN "/ 963".
     diff_rows = "".join(
-        '<div class="leetcode-diff">'
+        f'<div class="leetcode-diff{" leetcode-diff--empty" if v == 0 else ""}">'
         '<div class="leetcode-diff__head">'
         f'<span class="leetcode-diff__dot leetcode-diff__dot--{key}"></span>'
-        f'<span class="leetcode-diff__name" data-i18n="{i18n_key}" data-i18n-default="{label}">{label}</span>'
+        f'<span class="leetcode-diff__name" data-i18n="leetcode_{key}" data-i18n-default="{label}">{label}</span>'
         '</div>'
-        '<div class="leetcode-diff__body">'
-        f'<span class="leetcode-diff__count">{solved}</span>'
-        f'<span class="leetcode-diff__total">/ {tot:,}</span>'
+        f'<span class="leetcode-diff__count">{v}</span>'
         '</div>'
-        '</div>'
-        for key, i18n_key, label, solved, tot in diffs
+        for key, label, v in diffs
     )
 
+    # Sekundär-Kennzahlen — nur was nicht dünn wirkt.
+    languages = stats.get("languages") or []
     stat_items = []
     if stats.get("acceptance") is not None:
-        stat_items.append((f'{stats["acceptance"]:.0f}%', "leetcode_acceptance", "Annahmequote"))
-    stat_items.append((str(stats.get("streak", 0)), "leetcode_streak", "Tage in Serie"))
-    stat_items.append((str(stats.get("active_days", 0)), "leetcode_active_days", "Aktive Tage"))
-    languages = stats.get("languages") or []
-    if languages:
+        stat_items.append((f'{stats["acceptance"]:.0f} %', "leetcode_acceptance", "Annahmequote"))
+    if stats.get("active_days", 0) >= 3:
+        stat_items.append((str(stats["active_days"]), "leetcode_active_days", "Aktive Tage"))
+    if stats.get("streak", 0) >= 3:
+        stat_items.append((str(stats["streak"]), "leetcode_streak", "Tage in Serie"))
+    if len(languages) >= 2:
         stat_items.append((str(len(languages)), "leetcode_languages", "Sprachen"))
     stats_html = "".join(
         '<div class="leetcode-stat">'
         f'<span class="leetcode-stat__num">{num}</span>'
-        f'<span class="leetcode-stat__label" data-i18n="{i18n_key}" data-i18n-default="{label}">{label}</span>'
+        f'<span class="leetcode-stat__label" data-i18n="{k}" data-i18n-default="{lbl}">{lbl}</span>'
         '</div>'
-        for num, i18n_key, label in stat_items
+        for num, k, lbl in stat_items
     )
-
     lang_chips = "".join(
         f'<span class="leetcode-lang">{html_escape(name)}<b>{count}</b></span>'
         for name, count in languages[:5]
     )
-    lang_html = f'<div class="leetcode-langs">{lang_chips}</div>' if lang_chips else ""
+    group_bits = []
+    if stats_html:
+        group_bits.append(f'<div class="leetcode-stats">{stats_html}</div>')
+    if lang_chips:
+        group_bits.append(f'<div class="leetcode-langs">{lang_chips}</div>')
     group_html = (
-        '\n          <div class="leetcode-group">'
-        f'<div class="leetcode-stats">{stats_html}</div>'
-        f'{lang_html}'
-        '</div>'
+        f'\n          <div class="leetcode-group">{"".join(group_bits)}</div>'
+        if group_bits else ""
     )
 
+    # Aktivitäts-Raster (GitHub-Stil, Tages-Auflösung): Legende oben rechts,
+    # Monate über und Wochentage links neben dem Raster, Leseanleitung darunter.
     calendar_html = (
         '\n          <div class="leetcode-cal">'
         '<div class="leetcode-cal__head">'
         '<span data-i18n="leetcode_activity" data-i18n-default="Aktivität">Aktivität</span>'
-        '<span class="leetcode-cal__scale">'
-        '<span data-i18n="leetcode_cal_less" data-i18n-default="weniger">weniger</span>'
-        '<i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>'
-        '<span data-i18n="leetcode_cal_more" data-i18n-default="mehr">mehr</span>'
+        '<span class="leetcode-cal__legend">'
+        '<span class="leetcode-cal__key"><i data-l="0"></i>'
+        '<span data-i18n="leetcode_cal_none" data-i18n-default="keine Einsendung">keine Einsendung</span></span>'
+        '<span class="leetcode-cal__key"><i data-l="1"></i>'
+        '<span data-i18n="leetcode_cal_some" data-i18n-default="≥ 1 Einsendung">≥ 1 Einsendung</span></span>'
+        '<span class="leetcode-cal__key"><i class="leetcode-cal__cell--today" data-l="0"></i>'
+        '<span data-i18n="leetcode_cal_today" data-i18n-default="heute">heute</span></span>'
         '</span></div>'
+        f'<div class="leetcode-cal__body" style="--weeks:{LEETCODE_CAL_WEEKS}">'
+        f'<div class="leetcode-cal__months" aria-hidden="true">{_leetcode_calendar_months()}</div>'
+        '<div class="leetcode-cal__frame">'
+        f'<div class="leetcode-cal__days" aria-hidden="true">{_leetcode_calendar_weekdays()}</div>'
         f'<div class="leetcode-cal__grid">{_leetcode_calendar_cells(stats.get("calendar") or {})}</div>'
+        '</div></div>'
+        f'<p class="leetcode-cal__note" data-i18n="leetcode_cal_note" '
+        f'data-i18n-default="{LEETCODE_CAL_NOTE_DE}">{LEETCODE_CAL_NOTE_DE}</p>'
         '</div>'
     )
 
     ranking_html = (
         f'<span class="leetcode-card__rank"><span data-i18n="leetcode_ranking" '
         f'data-i18n-default="Ranking">Ranking</span> #{stats["ranking"]:,}</span>'
-        if stats.get("ranking") else ''
+        if stats.get("ranking") and stats["ranking"] < 1_000_000 else ''
     )
 
     return (
@@ -1389,12 +1513,106 @@ def render_leetcode_section(stats: dict) -> str:
         '              </span>\n'
         '            </div>\n'
         '            <span class="leetcode-card__profile">leetcode.com&nbsp;↗</span>\n'
-        '          </div>\n'
+        '          </div>'
+        f'{goal_html}\n'
         f'          <div class="leetcode-split" role="img" aria-label="Verteilung nach Schwierigkeit">{segs}</div>\n'
         f'          <div class="leetcode-diffs">{diff_rows}</div>'
         f'{group_html}'
         f'{calendar_html}\n'
         '        </a>\n'
+        '      </section>\n      '
+    )
+
+
+def render_studium_section(kv: dict) -> str:
+    """Optionaler 'Studium'-Abschnitt direkt unter LeetCode, gespeist aus den
+    studium_*-Feldern in inhalt.txt plus '## Studium Highlights'. Alle Felder
+    optional; ist studium_abschluss leer, entfällt der ganze Abschnitt. Es
+    werden KEINE Daten automatisch abgerufen — nur was in inhalt.txt steht."""
+    abschluss_raw = kv.get("studium_abschluss", "").strip()
+    if not abschluss_raw:
+        return ""
+
+    institution = html_escape(kv.get("studium_institution", "").strip())
+    zeitraum = html_escape(kv.get("studium_zeitraum", "").strip())
+    meta_bits = " · ".join(b for b in (institution, zeitraum) if b)
+    fokus_raw = [f.strip() for f in kv.get("studium_fokus", "").split(",") if f.strip()]
+    site_text = SITE_CONTENT.read_text(encoding="utf-8") if SITE_CONTENT.exists() else ""
+    highlights_raw = parse_lines_section(site_text, "Studium Highlights")
+
+    # Aktueller Job neben dem Studium (optional; studium_job leer -> kein Block).
+    job_role_raw = kv.get("studium_job", "").strip()
+    job_dept_raw = kv.get("studium_job_abteilung", "").strip()
+    job_employer = html_escape(kv.get("studium_job_arbeitgeber", "").strip())  # Eigenname, nicht übersetzt
+    job_zeitraum = html_escape(kv.get("studium_job_zeitraum", "").strip())
+
+    # Beschriftungen kommen ebenfalls aus inhalt.txt (frei überschreibbar) und
+    # werden nach en/es/fr automatisch übersetzt.
+    sem_label_html = i18n_span_variants(kv.get("studium_semester_label", "Semester"))
+    job_label_html = i18n_span_variants(kv.get("studium_job_label", "Aktuell"))
+
+    # Semester: "X / Y" oder "X von Y" -> Balken; alles andere -> reiner Text.
+    semester_raw = kv.get("studium_semester", "").strip()
+    sem_html = ""
+    sm = re.match(r"^\s*(\d+)\s*(?:/|von)\s*(\d+)\s*$", semester_raw)
+    if sm:
+        cur, tot = int(sm.group(1)), int(sm.group(2))
+        pct = round(min(cur / tot, 1.0) * 100) if tot else 0
+        sem_html = (
+            '<div class="studium-card__progress">'
+            '<div class="studium-card__progress-head">'
+            f'<span>{sem_label_html}</span>'
+            f'<span class="studium-card__progress-count">{cur}&thinsp;/&thinsp;{tot}</span>'
+            '</div>'
+            f'<div class="studium-bar"><span class="studium-bar__fill" style="width:{pct}%"></span></div>'
+            '</div>'
+        )
+    elif semester_raw:
+        sem_html = f'<div class="studium-card__status">{html_escape(semester_raw)}</div>'
+
+    def build(lang):
+        abschluss = html_escape(abschluss_raw if lang == "de" else translate_text(abschluss_raw, lang))
+        fokus_html = "".join(
+            f'<span class="studium-chip">'
+            f'{html_escape(f if lang == "de" else translate_text(f, lang))}</span>'
+            for f in fokus_raw
+        )
+        hl_html = "".join(
+            f'<li>{html_escape(h if lang == "de" else translate_text(h, lang))}</li>'
+            for h in highlights_raw
+        )
+        job_html = ""
+        if job_role_raw:
+            role = html_escape(job_role_raw if lang == "de" else translate_text(job_role_raw, lang))
+            dept = (
+                html_escape(job_dept_raw if lang == "de" else translate_text(job_dept_raw, lang))
+                if job_dept_raw else ""
+            )
+            role_line = " · ".join(x for x in (role, job_employer) if x)
+            job_meta = " · ".join(x for x in (dept, job_zeitraum) if x)
+            job_html = (
+                '<div class="studium-job">'
+                f'<span class="studium-job__label">{job_label_html}</span>'
+                f'<div class="studium-job__role">{role_line}</div>'
+                + (f'<div class="studium-job__meta">{job_meta}</div>' if job_meta else '')
+                + '</div>'
+            )
+        return (
+            '<div class="studium-card__head">'
+            f'<div class="studium-card__degree">{abschluss}</div>'
+            + (f'<div class="studium-card__meta">{meta_bits}</div>' if meta_bits else '')
+            + '</div>'
+            + sem_html
+            + (f'<div class="studium-card__focus">{fokus_html}</div>' if fokus_html else '')
+            + (f'<ul class="studium-card__highlights">{hl_html}</ul>' if hl_html else '')
+            + job_html
+        )
+
+    return (
+        '\n      <section class="section section--tight container reveal" id="studium">\n'
+        f'        <span class="eyebrow">{i18n_span_variants(kv.get("studium_eyebrow", "Ausbildung"))}</span>\n'
+        f'        <h2 class="section__title">{i18n_span_variants(kv.get("studium_titel", "Studium"))}</h2>\n'
+        f'        <div class="studium-card">{render_i18n_block(build)}</div>\n'
         '      </section>\n      '
     )
 
@@ -1788,6 +2006,7 @@ def update_portfolio_content() -> None:
     github_activity_section = render_github_activity_section(fetch_github_repos(github_username))
     leetcode_username = kv.get("leetcode", "").strip()
     leetcode_section = render_leetcode_section(fetch_leetcode_stats(leetcode_username))
+    studium_section = render_studium_section(kv)
 
     src = PORTFOLIO.read_text(encoding="utf-8")
     missing = []
@@ -1807,6 +2026,7 @@ def update_portfolio_content() -> None:
         ("CURRENT_PROJECT", current_project_section),
         ("GITHUB_ACTIVITY", github_activity_section),
         ("LEETCODE_ACTIVITY", leetcode_section),
+        ("STUDIUM", studium_section),
     ):
         new_src = replace_marker_block(src, marker, inner)
         if new_src is None:
@@ -1826,9 +2046,10 @@ def update_portfolio_content() -> None:
             "current_project_eyebrow", "current_project_link",
             "github_activity_eyebrow", "github_activity_heading", "github_activity_updated",
             "leetcode_eyebrow", "leetcode_heading", "leetcode_intro", "leetcode_solved",
-            "leetcode_ranking", "leetcode_easy", "leetcode_medium", "leetcode_hard",
+            "leetcode_goal", "leetcode_ranking", "leetcode_easy", "leetcode_medium", "leetcode_hard",
             "leetcode_acceptance", "leetcode_streak", "leetcode_active_days",
-            "leetcode_languages", "leetcode_activity", "leetcode_cal_less", "leetcode_cal_more",
+            "leetcode_languages", "leetcode_activity",
+            *[k for k in UI_STRINGS if k.startswith("leetcode_cal_")],
             "translation_note",
         ]) + ";",
     )
