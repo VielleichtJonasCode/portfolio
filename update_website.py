@@ -1715,54 +1715,43 @@ def apply_viewer_content(viewer_dir: Path, titel: str, text: str) -> bool:
 
 
 def sync_project_3d_viewers() -> None:
-    """Baut pro Projekt eine eigene 3D-Viewer-Kopie (HTML + vendor/) aus der
-    Vorlage in "portfolio vorlagen/3d-viewer/" nach projekte/<name>/3d-viewer/,
-    bettet die Modelle ein und setzt Überschrift/Text aus viewer_titel/
-    viewer_text (fällt auf Ordnername/tagline zurück).
-
-    Das passiert NUR, wenn beides zutrifft — sonst wird das Projekt
-    übersprungen (und ein evtl. vorhandener 3d-viewer/-Ordner entfernt):
-      1. die '3d-viewer:'-Zeile der projekt.txt enthält einen Pfad, und
-      2. im modelle/-Ordner liegt mindestens eine echte Modell-Datei
-         (Endung in MODEL_EXTENSIONS) — ein bloßes README.txt zählt nicht."""
-    if not VIEWER_SOURCE.exists():
-        return
+    """Bettet pro Projekt die Modelle aus projekte/<name>/3d-viewer/modelle/
+    in den Viewer des Projekts ein. Löscht den 3d-viewer/-Ordner nie."""
     for project_dir in list_projects():
         target = project_dir / "3d-viewer"
-        pf = project_dir / PROJECT_FILE_NAME
-        kv = parse_kv_block(pf.read_text(encoding="utf-8")) if pf.exists() else {}
-        modelle_dir = project_dir / "modelle"
-        model_files = sorted(
-            f for f in modelle_dir.iterdir()
-            if f.is_file() and f.suffix.lower() in MODEL_EXTENSIONS
-        ) if modelle_dir.is_dir() else []
-        if not kv.get("3d-viewer", "").strip() or not model_files:
-            if target.exists():
-                shutil.rmtree(target)
-                print(f"  · {project_dir.name}/3d-viewer/ entfernt (keine Modelle bzw. 3d-viewer:-Zeile leer)")
+        modelle_dir = target / "modelle"
+        if not modelle_dir.is_dir() or not any(
+            f.suffix.lower() in MODEL_EXTENSIONS for f in modelle_dir.iterdir()
+        ):
             continue
-        target.mkdir(exist_ok=True)
-        viewer_html = (VIEWER_SOURCE / "3d-viewer.html").read_text(encoding="utf-8")
-        # Rücklink anpassen: projekte/<name>/3d-viewer/ liegt drei Ebenen unter
-        # dem Repo-Root (anders als die externe Vorlage, deren eigener Rücklink
-        # auf portfolio-repo/index.html zeigt).
-        viewer_html = viewer_html.replace(
-            'href="../../portfolio-repo/index.html"', 'href="../../../index.html"'
-        )
-        (target / "3d-viewer.html").write_text(viewer_html, encoding="utf-8")
-        vendor_target = target / "vendor"
-        if vendor_target.exists():
-            shutil.rmtree(vendor_target)
-        shutil.copytree(VIEWER_SOURCE / "vendor", vendor_target)
-        count = bake_3d_viewer_models(target, models_dir=modelle_dir)
+
+        viewer_file = target / "3d-viewer.html"
+        # Vorlage kopieren, falls vorhanden; sonst den vorhandenen Viewer nutzen
+        if VIEWER_SOURCE.exists():
+            html = (VIEWER_SOURCE / "3d-viewer.html").read_text(encoding="utf-8")
+            html = html.replace('href="../../portfolio-repo/index.html"',
+                                'href="../../../index.html"')
+            viewer_file.write_text(html, encoding="utf-8")
+            shutil.copytree(VIEWER_SOURCE / "vendor", target / "vendor", dirs_exist_ok=True)
+
+        if not viewer_file.exists():
+            print(f"  ! {project_dir.name}: 3d-viewer.html fehlt, Vorlage auch ({VIEWER_SOURCE})")
+            continue
+
+        count = bake_3d_viewer_models(target)
+        if count < 0:
+            print(f"  ! {project_dir.name}: MODELS-Marker fehlen in 3d-viewer.html")
+            continue
 
         meta = load_project(project_dir)
-        titel = kv.get("viewer_titel") or meta.get("title", project_dir.name)
-        text = kv.get("viewer_text") or meta.get("tagline", "")
-        apply_viewer_content(target, titel, text)
-
+        pf = project_dir / PROJECT_FILE_NAME
+        kv = parse_kv_block(pf.read_text(encoding="utf-8")) if pf.exists() else {}
+        apply_viewer_content(target,
+                             kv.get("viewer_titel") or meta["title"],
+                             kv.get("viewer_text") or meta.get("tagline", ""))
         print(f"  ✓ {project_dir.name}/3d-viewer/ ({count} Modell(e) eingebettet)")
-
+        if not kv.get("3d-viewer"):
+            print(f"  ! {project_dir.name}: '3d-viewer:' fehlt in projekt.txt, kein Button auf der Seite")
 
 def list_projects() -> list:
     """Alle Projektordner unter BASE, alphabetisch sortiert.
